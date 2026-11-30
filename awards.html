@@ -33,9 +33,38 @@
 <link href="assets/logo.webp" rel="apple-touch-icon"/>
 <title>Awards &amp; Recognition - ACM Student Chapter VIT Chennai</title>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet"/>
-<link href="assets/css/style.css?v=20261130-fix" rel="stylesheet"/>
+<link href="assets/css/style.css?v=20261130-outcomes" rel="stylesheet"/>
 
-<link href="assets/css/expanded-nav.css?v=20261130-fix" rel="stylesheet"/></head>
+<link href="assets/css/expanded-nav.css?v=20261130-fix" rel="stylesheet"/><style id="chapter-statistics-layout">
+/* Balanced seven-metric grids; retain the site's original card colours. */
+.bc-stats-chips,.impact-kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.65rem}
+.bc-stats-chips>.bc-chip,.impact-kpi-grid>.impact-kpi-card{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;grid-column:span 2;padding:1rem .5rem}
+.bc-stats-chips>.bc-chip:nth-child(-n+4),.impact-kpi-grid>.impact-kpi-card:nth-child(-n+4){grid-column:span 3}
+.bc-stats-chips .bc-chip-lbl,.impact-kpi-grid .impact-kpi-label{overflow-wrap:anywhere;line-height:1.35}
+.bc-stats-chips .bc-chip-num,.impact-kpi-grid .impact-kpi-value{font-variant-numeric:tabular-nums}
+@media(min-width:1000px){.impact-kpi-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.impact-kpi-grid>.impact-kpi-card{grid-column:span 4;padding:1.5rem 1rem}.impact-kpi-grid>.impact-kpi-card:nth-child(-n+4){grid-column:span 3}}
+@media(max-width:480px){.bc-stats-chips,.impact-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.bc-stats-chips>.bc-chip,.impact-kpi-grid>.impact-kpi-card,.bc-stats-chips>.bc-chip:nth-child(-n+4),.impact-kpi-grid>.impact-kpi-card:nth-child(-n+4){grid-column:span 1}.bc-stats-chips>.bc-chip:last-child,.impact-kpi-grid>.impact-kpi-card:last-child{grid-column:1/-1}.impact-kpi-grid .impact-kpi-value{font-size:1.65rem}}
+</style>
+<style>
+/* Institutional recognition — uses the Awards page design tokens. */
+#institutional-recognition { scroll-margin-top: 100px; }
+.recognition-intro { max-width: 760px; margin: 0 auto; color: var(--text-secondary); line-height: 1.75; }
+.recognition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); align-items: stretch; }
+.recognition-card { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; padding: clamp(16px, 3vw, 28px); }
+.recognition-card h3 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.35; }
+.recognition-card p { margin: 0; color: var(--text-secondary); line-height: 1.65; }
+.recognition-meta { color: var(--accent-gold-light); font: 600 0.72rem/1.5 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.recognition-preview { display: flex; align-items: center; justify-content: center; height: clamp(280px, 36vw, 470px); background: var(--bg-primary); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: var(--space-3); overflow: hidden; }
+.recognition-preview img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 3px; }
+.recognition-preview:hover { border-color: var(--accent-gold); }
+.recognition-card a:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 4px; }
+.recognition-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: auto; }
+.recognition-actions .btn-secondary { justify-content: center; white-space: normal; text-align: center; }
+.recognition-credit { margin-top: var(--space-6); text-align: center; color: var(--text-secondary); font-size: .875rem; line-height: 1.7; }
+@media (max-width: 720px) { .recognition-grid { grid-template-columns: 1fr; } .recognition-preview { height: clamp(300px, 100vw, 440px); } }
+@media (max-width: 380px) { .recognition-actions .btn-secondary { width: 100%; padding-inline: 10px; } }
+</style>
+</head>
 <body>
 <!-- NAVIGATION -->
 <nav aria-label="Main Navigation" class="navbar acm-expanded"><a class="navbar-logo" href="index.html"><img alt="" height="38" src="assets/logo-nav.webp" width="38"/>ACM <span>VIT Chennai</span></a><ul class="navbar-menu" id="acm-main-menu"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="events.html">Events</a></li><li><a href="knowledge-hub.html">LearnHub</a></li><li><a href="celebrations.html">Celebrations</a></li><li><a href="team.html">Team</a></li><li><a aria-current="page" class="active" href="awards.html">Awards</a></li><li><a href="blogs-newsletters.html">Publications</a></li><li><a href="contact.html">Contact</a></li><li class="acm-join-item"><a class="acm-join-link" href="https://vitchennai.acm.org/join/membership" rel="noopener noreferrer" target="_blank">Join ACM <span aria-hidden="true">→</span></a></li></ul><button aria-controls="acm-main-menu" aria-expanded="false" aria-label="Toggle navigation menu" class="navbar-toggle" type="button"><span aria-hidden="true">☰</span></button></nav>
@@ -54,6 +83,7 @@
 <div class="hero-buttons" style="margin-top: 1.25rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
 <a class="btn-primary" href="#best-chapter"><i class="fas fa-trophy"></i> Best Chapter Award</a>
 <a class="btn-secondary" href="#reports"><i class="fas fa-chart-pie"></i> Reports &amp; Analytics</a>
+<a class="btn-secondary" href="#institutional-recognition"><i class="fas fa-award" aria-hidden="true"></i> Institutional Recognition</a>
 </div>
 </div>
 </header>
@@ -82,30 +112,35 @@
                         </p>
 </div>
 <!-- Stats Chips -->
+<p class="hero-pretitle" style="margin:0 0 .75rem;">LATEST REPORTED CHAPTER STATISTICS</p>
 <div class="bc-stats-chips">
 <div class="bc-chip bc-chip-gold">
-<span class="bc-chip-num" data-target="18">0</span>
-<span class="bc-chip-lbl">Events</span>
+<span class="bc-chip-num" data-stat-value="58">58</span>
+<span class="bc-chip-lbl">Total Events</span>
 </div>
 <div class="bc-chip">
-<span class="bc-chip-num" data-suffix="+" data-target="2000">0</span>
-<span class="bc-chip-lbl">Participants</span>
+<span class="bc-chip-num" data-stat-value="6131">6,131</span>
+<span class="bc-chip-lbl">Total Participation</span>
 </div>
 <div class="bc-chip">
-<span class="bc-chip-num" data-target="315">0</span>
-<span class="bc-chip-lbl">Peak Attendance</span>
+<span class="bc-chip-num" data-stat-value="557">557</span>
+<span class="bc-chip-lbl">ACM Member Attendees</span>
 </div>
 <div class="bc-chip">
-<span class="bc-chip-num" data-suffix="+" data-target="45">0</span>
-<span class="bc-chip-lbl">Institutions</span>
+<span class="bc-chip-num" data-stat-value="5574">5,574</span>
+<span class="bc-chip-lbl">Non-ACM Member Attendees</span>
 </div>
 <div class="bc-chip">
-<span class="bc-chip-num" data-suffix="+" data-target="50">0</span>
-<span class="bc-chip-lbl">Blogs Published</span>
+<span class="bc-chip-num" data-stat-value="39">39</span>
+<span class="bc-chip-lbl">Technical Events</span>
 </div>
-<div class="bc-chip bc-chip-purple">
-<span class="bc-chip-num" style="font-size:1.3rem;">Top 20</span>
-<span class="bc-chip-lbl">Asia Book of Records</span>
+<div class="bc-chip">
+<span class="bc-chip-num" data-stat-value="16">16</span>
+<span class="bc-chip-lbl">Non-Technical Events</span>
+</div>
+<div class="bc-chip">
+<span class="bc-chip-num" data-stat-value="3">3</span>
+<span class="bc-chip-lbl">Community Service Events</span>
 </div>
 </div>
 <!-- Partners -->
@@ -148,38 +183,44 @@
 <div class="container">
 <div class="section-header">
 <h2>Official Reports &amp; Statistics</h2>
-<span class="subtitle">Measurable Outcomes Across Events, Reach, and Quality (AY 2025–26)</span>
+<span class="subtitle">Latest Reported Chapter Statistics &amp; Earlier Impact Highlights</span>
 </div>
-<p class="impact-intro">
-                    The evidence behind our <strong>Best Technical Chapter</strong> distinction: our chapter delivered record-breaking results in AY 2025–26 with <strong>2,000+ active participants</strong> (1,700+ VIT students and 300+ external participants), nationwide engagements across <strong>45+ institutions</strong>, and an exceptional <strong>92.7% participant satisfaction index</strong>.
-                </p>
+<p class="impact-intro">Our latest reported chapter statistics cover <strong>58 events</strong> and <strong>6,131 total participation</strong>, including <strong>557 ACM member attendees</strong> and <strong>5,574 non-ACM member attendees</strong>. The programme comprises 39 technical, 16 non-technical and 3 community service events. Earlier event attendance, survey and award-year highlights are shown separately below.</p>
 <!-- KPI Grid -->
 <div class="impact-kpi-grid">
 <article class="impact-kpi-card">
-<span class="impact-kpi-value" data-target="18">0</span>
-<p class="impact-kpi-label">Flagship Events &amp; Workshops</p>
+<span class="impact-kpi-value" data-stat-value="58">58</span>
+<p class="impact-kpi-label">Total Events</p>
 </article>
 <article class="impact-kpi-card">
-<span class="impact-kpi-value" data-suffix="+" data-target="2000">0</span>
-<p class="impact-kpi-label">Active Participants Engaged</p>
+<span class="impact-kpi-value" data-stat-value="6131">6,131</span>
+<p class="impact-kpi-label">Total Participation</p>
 </article>
 <article class="impact-kpi-card">
-<span class="impact-kpi-value" data-suffix="+" data-target="100">0</span>
-<p class="impact-kpi-label">Institutions Reached</p>
+<span class="impact-kpi-value" data-stat-value="557">557</span>
+<p class="impact-kpi-label">ACM Member Attendees</p>
 </article>
 <article class="impact-kpi-card">
-<span class="impact-kpi-value" data-suffix="%" data-target="92.7">0%</span>
-<p class="impact-kpi-label">Satisfaction Rating (4/5 or 5/5)</p>
+<span class="impact-kpi-value" data-stat-value="5574">5,574</span>
+<p class="impact-kpi-label">Non-ACM Member Attendees</p>
 </article>
 <article class="impact-kpi-card">
-<span class="impact-kpi-value" data-suffix="+" data-target="50">0</span>
-<p class="impact-kpi-label">Technical Articles Published</p>
+<span class="impact-kpi-value" data-stat-value="39">39</span>
+<p class="impact-kpi-label">Technical Events</p>
+</article>
+<article class="impact-kpi-card">
+<span class="impact-kpi-value" data-stat-value="16">16</span>
+<p class="impact-kpi-label">Non-Technical Events</p>
+</article>
+<article class="impact-kpi-card">
+<span class="impact-kpi-value" data-stat-value="3">3</span>
+<p class="impact-kpi-label">Community Service Events</p>
 </article>
 </div>
 <!-- Main Grid: Attendance Highlights & Satisfaction Breakdown -->
 <div class="impact-main-grid">
 <article class="impact-card">
-<h3>Event Attendance Highlights</h3>
+<h3>Earlier Event Attendance Highlights</h3>
 <ul class="impact-bars">
 <li>
 <div class="impact-bar-head">
@@ -202,7 +243,7 @@
 <span>DSA Bootcamp (Asia Book of Records)</span>
 <span>241 reported participants</span>
 </div>
-<div class="impact-bar-track"><span class="impact-bar-fill" style="width: 57%"></span>
+<div class="impact-bar-track"><span class="impact-bar-fill" style="width: 69.45%"></span>
 </div>
 </li>
 <li>
@@ -218,7 +259,7 @@
 <span>Server Surfers CTF</span>
 <span>157 reported participants</span>
 </div>
-<div class="impact-bar-track"><span class="impact-bar-fill" style="width: 40%"></span>
+<div class="impact-bar-track"><span class="impact-bar-fill" style="width: 45.24%"></span>
 </div>
 </li>
 </ul>
@@ -228,7 +269,7 @@
                         </p>
 </article>
 <article class="impact-card">
-<h3>Participant Satisfaction Breakdown</h3>
+<h3>Earlier Participant Satisfaction Breakdown</h3>
 <div aria-label="Satisfaction chart" class="impact-donut">
 <div class="impact-donut-center">
 <strong>92.7%</strong>
@@ -246,7 +287,7 @@
 <!-- Lower Reach & Achievements Grid -->
 <div class="impact-lower-grid">
 <article class="impact-card">
-<h3>Community Reach Summary</h3>
+<h3>Earlier Community Reach Summary</h3>
 <div class="impact-reach-grid">
 <div class="reach-pill">
 <strong>1700+</strong>
@@ -357,6 +398,34 @@
 </div>
 </div>
 </div>
+</div>
+</section>
+<!-- INSTITUTIONAL RECOGNITION -->
+<section class="section-padding impact-section spatial-scene" id="institutional-recognition" aria-labelledby="recognition-title">
+<div class="container">
+<div class="section-header text-center">
+<span class="hero-pretitle">INTER-INSTITUTIONAL COLLABORATION // 2026</span>
+<h2 id="recognition-title">Institutional Recognition</h2>
+<span class="subtitle">Recognised Beyond Our Campus</span>
+<p class="recognition-intro" style="margin-top:1rem">Our work in chapter mentorship, competitive programming and student-led platform development has been formally recognised by fellow institutions. These letters of appreciation acknowledge our collaboration through CodePulse and CodeArena.</p>
+</div>
+<div class="recognition-grid">
+<article class="impact-card recognition-card">
+<span class="recognition-meta"><i class="fas fa-award" aria-hidden="true"></i> Letter of Appreciation · 27 October 2026</span>
+<h3>Rajalakshmi Institute of Technology (RIT)</h3>
+<a class="recognition-preview" href="assets/recognition/rit-letter-of-appreciation.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open RIT letter of appreciation (PDF, new tab)"><img src="assets/recognition/rit-letter-preview.webp" alt="Original RIT Letter of Appreciation for CodePulse, dated 27 October 2026" loading="lazy" decoding="async"/></a>
+<p>RIT recognised our chapter for guidance on ACM chapter administration, online support meetings and the successful CodePulse contest held on 11 October 2026 using the student-developed CodeArena platform.</p>
+<div class="recognition-actions"><a class="btn-secondary" href="assets/recognition/rit-letter-of-appreciation.pdf" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-pdf" aria-hidden="true"></i> View Letter (PDF)</a><a class="btn-secondary" href="assets/recognition/rit-letter-of-appreciation.pdf" download><i class="fas fa-download" aria-hidden="true"></i> Download</a></div>
+</article>
+<article class="impact-card recognition-card">
+<span class="recognition-meta"><i class="fas fa-award" aria-hidden="true"></i> Certificate of Appreciation · 23 October 2026</span>
+<h3>Vel Tech High Tech</h3>
+<a class="recognition-preview" href="assets/recognition/vel-tech-certificate-of-appreciation.png" target="_blank" rel="noopener noreferrer" aria-label="Open Vel Tech High Tech certificate of appreciation (image, new tab)"><img src="assets/recognition/vel-tech-certificate-preview.webp" alt="Vel Tech High Tech Certificate of Appreciation for Code Pulse, dated 23 October 2026" loading="lazy" decoding="async"/></a>
+<p>Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College acknowledged our chapter administration support, student coordination and the successful CodePulse contest conducted on 6 October 2026 through CodeArena.</p>
+<div class="recognition-actions"><a class="btn-secondary" href="assets/recognition/vel-tech-certificate-of-appreciation.png" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-image" aria-hidden="true"></i> View Certificate</a><a class="btn-secondary" href="assets/recognition/vel-tech-certificate-of-appreciation.png" download><i class="fas fa-download" aria-hidden="true"></i> Download</a></div>
+</article>
+</div>
+<p class="recognition-credit">Both institutions acknowledged the guidance of Faculty Coordinator Dr. T. Subbulakshmi and the contributions of Student Coordinators Adithyan P and Sidharth M.</p>
 </div>
 </section>
 <!-- FOOTER -->

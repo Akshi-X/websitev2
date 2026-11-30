@@ -526,6 +526,15 @@
       }
     }
   </style>
+<style>
+/* Event outcomes and balanced shared footer */
+.acm-event-outcomes { padding: clamp(32px, 5vw, 64px) 0; }
+.acm-event-outcomes-inner { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+.acm-event-outcomes-card { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--border-default, rgba(0, 190, 240, .25)); border-left: 3px solid var(--accent-gold, #28c8ec); border-radius: 12px; background: var(--bg-secondary, #111827); }
+.acm-event-outcomes-card h2 { font-size: clamp(1.35rem, 2.5vw, 1.7rem); margin: 0 0 14px; color: var(--text-primary, #f3f4f6); line-height: 1.3; }
+.acm-event-outcomes-card p { font-size: 1rem; line-height: 1.8; margin: 0; color: var(--text-secondary, #cbd5e1); }
+
+</style>
 </head>
 
 <body>
@@ -1570,7 +1579,15 @@
         </a>
       </div>
     </section>
-  </main>
+
+<!-- EVENT OUTCOMES -->
+<section class="acm-event-outcomes" id="event-outcomes" aria-labelledby="event-outcomes-title">
+  <div class="acm-event-outcomes-inner"><div class="acm-event-outcomes-card">
+    <h2 id="event-outcomes-title">Event Outcomes</h2>
+    <p>The five-day programme was designed to introduce participants to Linux security, Zero Trust, AI security and other contemporary cybersecurity topics. Industry sessions connected the subject with professional security practice. The planned daily Capture the Flag challenges provided a practical component for applying the concepts discussed. The workshop aimed to encourage analytical thinking and continued exploration of defensive security.</p>
+  </div></div>
+</section>
+</main>
 
   <!-- =========================================================
          FOOTER

@@ -34,9 +34,19 @@
 <link href="assets/logo.webp" rel="apple-touch-icon"/>
 <title>ACM Student Chapter VIT Chennai | Best Technical Chapter</title>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet"/>
-<link href="assets/css/style.css?v=20261130-fix" rel="stylesheet"/>
+<link href="assets/css/style.css?v=20261130-outcomes" rel="stylesheet"/>
 
-<link href="assets/css/expanded-nav.css?v=20261130-fix" rel="stylesheet"/></head>
+<link href="assets/css/expanded-nav.css?v=20261130-fix" rel="stylesheet"/><style id="chapter-statistics-layout">
+/* Balanced seven-metric grids; retain the site's original card colours. */
+.bc-stats-chips,.impact-kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.65rem}
+.bc-stats-chips>.bc-chip,.impact-kpi-grid>.impact-kpi-card{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;grid-column:span 2;padding:1rem .5rem}
+.bc-stats-chips>.bc-chip:nth-child(-n+4),.impact-kpi-grid>.impact-kpi-card:nth-child(-n+4){grid-column:span 3}
+.bc-stats-chips .bc-chip-lbl,.impact-kpi-grid .impact-kpi-label{overflow-wrap:anywhere;line-height:1.35}
+.bc-stats-chips .bc-chip-num,.impact-kpi-grid .impact-kpi-value{font-variant-numeric:tabular-nums}
+@media(min-width:1000px){.impact-kpi-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.impact-kpi-grid>.impact-kpi-card{grid-column:span 4;padding:1.5rem 1rem}.impact-kpi-grid>.impact-kpi-card:nth-child(-n+4){grid-column:span 3}}
+@media(max-width:480px){.bc-stats-chips,.impact-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.bc-stats-chips>.bc-chip,.impact-kpi-grid>.impact-kpi-card,.bc-stats-chips>.bc-chip:nth-child(-n+4),.impact-kpi-grid>.impact-kpi-card:nth-child(-n+4){grid-column:span 1}.bc-stats-chips>.bc-chip:last-child,.impact-kpi-grid>.impact-kpi-card:last-child{grid-column:1/-1}.impact-kpi-grid .impact-kpi-value{font-size:1.65rem}}
+</style>
+</head>
 <body class="home-page">
 <!-- NAVIGATION -->
 <nav aria-label="Main Navigation" class="navbar acm-expanded"><a class="navbar-logo" href="index.html"><img alt="" height="38" src="assets/logo-nav.webp" width="38"/>ACM <span>VIT Chennai</span></a><ul class="navbar-menu" id="acm-main-menu"><li><a aria-current="page" class="active" href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="events.html">Events</a></li><li><a href="knowledge-hub.html">LearnHub</a></li><li><a href="celebrations.html">Celebrations</a></li><li><a href="team.html">Team</a></li><li><a href="awards.html">Awards</a></li><li><a href="blogs-newsletters.html">Publications</a></li><li><a href="contact.html">Contact</a></li><li class="acm-join-item"><a class="acm-join-link" href="https://vitchennai.acm.org/join/membership" rel="noopener noreferrer" target="_blank">Join ACM <span aria-hidden="true">→</span></a></li></ul><button aria-controls="acm-main-menu" aria-expanded="false" aria-label="Toggle navigation menu" class="navbar-toggle" type="button"><span aria-hidden="true">☰</span></button></nav>
@@ -69,7 +79,7 @@
 <div class="tech-tag-pill"><span class="icon"><i class="fas fa-trophy"></i></span> Best Technical Chapter 2025–26</div>
 <div class="tech-tag-pill"><span class="icon"><i class="fas fa-brain"></i></span> Generative AI &amp; LLM Systems</div>
 <div class="tech-tag-pill"><span class="icon"><i class="fas fa-shield-alt"></i></span> Cybersecurity &amp; CTF</div>
-<div class="tech-tag-pill"><span class="icon"><i class="fas fa-bolt"></i></span> 18 Events &amp; 2,000+ Participants</div>
+<div class="tech-tag-pill"><span class="icon"><i class="fas fa-bolt"></i></span> 58 Events &amp; 6,131 Total Participation</div>
 <div class="tech-tag-pill"><span class="icon"><i class="fab fa-docker"></i></span> Docker &amp; Cloud DevOps</div>
 <div class="tech-tag-pill"><span class="icon"><i class="fas fa-medal"></i></span> Top 20 — Asia Book of Records</div>
 <div class="tech-tag-pill"><span class="icon"><i class="fab fa-linux"></i></span> Linux &amp; Kernel Systems</div>
@@ -78,7 +88,7 @@
 <div class="tech-tag-pill"><span class="icon"><i class="fas fa-trophy"></i></span> Best Technical Chapter 2025–26</div>
 <div class="tech-tag-pill"><span class="icon"><i class="fas fa-brain"></i></span> Generative AI &amp; LLM Systems</div>
 <div class="tech-tag-pill"><span class="icon"><i class="fas fa-shield-alt"></i></span> Cybersecurity &amp; CTF</div>
-<div class="tech-tag-pill"><span class="icon"><i class="fas fa-bolt"></i></span> 18 Events &amp; 2,000+ Participants</div>
+<div class="tech-tag-pill"><span class="icon"><i class="fas fa-bolt"></i></span> 58 Events &amp; 6,131 Total Participation</div>
 <div class="tech-tag-pill"><span class="icon"><i class="fab fa-docker"></i></span> Docker &amp; Cloud DevOps</div>
 <div class="tech-tag-pill"><span class="icon"><i class="fas fa-medal"></i></span> Top 20 — Asia Book of Records</div>
 <div class="tech-tag-pill"><span class="icon"><i class="fab fa-linux"></i></span> Linux &amp; Kernel Systems</div>
@@ -113,30 +123,35 @@
                         <strong>Kaspersky</strong>, and <strong>ACM India</strong>.
                     </p>
 <!-- Single Compact Stats Strip -->
+<p class="hero-pretitle" style="margin:0 0 .75rem;">LATEST REPORTED CHAPTER STATISTICS</p>
 <div class="bc-stats-chips">
 <div class="bc-chip bc-chip-gold">
-<span class="bc-chip-num" data-target="18">0</span>
-<span class="bc-chip-lbl">Events Conducted</span>
+<span class="bc-chip-num" data-stat-value="58">58</span>
+<span class="bc-chip-lbl">Total Events</span>
 </div>
 <div class="bc-chip">
-<span class="bc-chip-num" data-suffix="+" data-target="2000">0</span>
-<span class="bc-chip-lbl">Total Participants</span>
+<span class="bc-chip-num" data-stat-value="6131">6,131</span>
+<span class="bc-chip-lbl">Total Participation</span>
 </div>
 <div class="bc-chip">
-<span class="bc-chip-num" data-target="315">0</span>
-<span class="bc-chip-lbl">Single Event Peak</span>
+<span class="bc-chip-num" data-stat-value="557">557</span>
+<span class="bc-chip-lbl">ACM Member Attendees</span>
 </div>
 <div class="bc-chip">
-<span class="bc-chip-num" data-suffix="+" data-target="45">0</span>
-<span class="bc-chip-lbl">Institutions</span>
+<span class="bc-chip-num" data-stat-value="5574">5,574</span>
+<span class="bc-chip-lbl">Non-ACM Member Attendees</span>
 </div>
 <div class="bc-chip">
-<span class="bc-chip-num" data-suffix="%" data-target="92.7">0%</span>
-<span class="bc-chip-lbl">Satisfaction Rate</span>
+<span class="bc-chip-num" data-stat-value="39">39</span>
+<span class="bc-chip-lbl">Technical Events</span>
 </div>
-<div class="bc-chip bc-chip-purple">
-<span class="bc-chip-num" style="font-size:1.3rem;">Top 20</span>
-<span class="bc-chip-lbl">Asia Book of Records</span>
+<div class="bc-chip">
+<span class="bc-chip-num" data-stat-value="16">16</span>
+<span class="bc-chip-lbl">Non-Technical Events</span>
+</div>
+<div class="bc-chip">
+<span class="bc-chip-num" data-stat-value="3">3</span>
+<span class="bc-chip-lbl">Community Service Events</span>
 </div>
 </div>
 <div style="margin-top: 1rem;">
