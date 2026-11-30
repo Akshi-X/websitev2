@@ -62,7 +62,7 @@
       toggleBtn = document.createElement('button');
       toggleBtn.className = 'navbar-toggle';
       toggleBtn.setAttribute('aria-label', 'Toggle Navigation Menu');
-      toggleBtn.innerHTML = '<i class="fas fa-bars"></i>';
+      toggleBtn.innerHTML = '<span aria-hidden="true">☰</span>';
       navbar.appendChild(toggleBtn);
     }
 
@@ -72,7 +72,7 @@
         menu.classList.remove('active');
         toggleBtn.classList.remove('open');
         navbar.classList.remove('menu-open');
-        toggleBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        toggleBtn.innerHTML = '<span aria-hidden="true">☰</span>';
         toggleBtn.setAttribute('aria-expanded', 'false');
         document.body.classList.remove('menu-open');
       };
@@ -82,11 +82,13 @@
         const isOpen = menu.classList.toggle('active');
         toggleBtn.classList.toggle('open', isOpen);
         navbar.classList.toggle('menu-open', isOpen);
-        toggleBtn.innerHTML = isOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
-        toggleBtn.setAttribute('aria-expanded', isOpen);
+        toggleBtn.innerHTML = isOpen ? '<span aria-hidden="true">×</span>' : '<span aria-hidden="true">☰</span>';
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
         document.body.classList.toggle('menu-open', isOpen);
       });
 
+      const wide = window.matchMedia('(min-width: 1251px)');
+      wide.addEventListener('change', e => { if (e.matches) closeMenu(); });
       // Close menu when clicking outside
       document.addEventListener('click', (e) => {
         if (!navbar.contains(e.target)) {
@@ -114,7 +116,7 @@
       const currentPath = window.location.pathname.split('/').pop() || 'index.html';
       menu.querySelectorAll('a').forEach((link) => {
         const href = link.getAttribute('href');
-        if (href === currentPath || (currentPath === '' && href === 'index.html')) {
+        if ((href && new URL(href, document.baseURI.startsWith("http") ? document.baseURI : "https://vitchennai.acm.org/").pathname === location.pathname) || (href === 'index.html' && currentPath === 'index.html') || (location.pathname.includes('/events/') && href === '../events.html') || (location.pathname.includes('/EventsDetails/') && href === '../events.html')) {
           link.classList.add('active');
         } else {
           link.classList.remove('active');
