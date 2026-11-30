@@ -18,7 +18,7 @@
   container.querySelectorAll('.archive-month').forEach(x=>x.remove());
   const sorted=[...timeline].sort((a,b)=>(order.value==='oldest'?1:-1)*a.dataset.sort.localeCompare(b.dataset.sort));
   let group='',n=0,g=0;
-  for(const e of sorted){const show=match(e);e.hidden=!show;if(show){const k=e.dataset.year+'-'+e.dataset.month;if(k!==group){group=k;const h=document.createElement('h3');h.className='archive-month';h.textContent=months[Number(e.dataset.month)]+' '+e.dataset.year;container.append(h);}n++;}container.append(e);}
+  for(const e of sorted){const show=match(e);e.hidden=!show;if(show){const k=e.dataset.year+'-'+e.dataset.month;if(k!==group){group=k;const h=document.createElement('h3');h.className='archive-month';h.textContent=months[Number(e.dataset.month)]+' '+e.dataset.year;container.append(h);}e.classList.toggle('left',n%2===0);e.classList.toggle('right',n%2!==0);n++;}container.append(e);}
   for(const card of gallery){const e=byLink.get(card.getAttribute('href'));const show=Boolean(e&&match(e))&&(category==='all'||(card.dataset.category||'').split(/\s+/).includes(category));card.hidden=!show;if(show)g++;}
   for(const b of scopeButtons){const a=b.dataset.scopeFilter===scope;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));}
   for(const b of categoryButtons){const a=b.dataset.category===category;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a));}
