@@ -33,7 +33,7 @@
 <link href="assets/logo.webp" rel="apple-touch-icon"/>
 <title>Awards &amp; Recognition - ACM Student Chapter VIT Chennai</title>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet"/>
-<link href="assets/css/style.css?v=20261130-fix" rel="stylesheet"/>
+<link href="assets/css/style.css?v=20261130-outcomes" rel="stylesheet"/>
 
 <link href="assets/css/expanded-nav.css?v=20261130-fix" rel="stylesheet"/><style id="chapter-statistics-layout">
 /* Balanced seven-metric grids; retain the site's original card colours. */
@@ -44,6 +44,25 @@
 .bc-stats-chips .bc-chip-num,.impact-kpi-grid .impact-kpi-value{font-variant-numeric:tabular-nums}
 @media(min-width:1000px){.impact-kpi-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.impact-kpi-grid>.impact-kpi-card{grid-column:span 4;padding:1.5rem 1rem}.impact-kpi-grid>.impact-kpi-card:nth-child(-n+4){grid-column:span 3}}
 @media(max-width:480px){.bc-stats-chips,.impact-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.bc-stats-chips>.bc-chip,.impact-kpi-grid>.impact-kpi-card,.bc-stats-chips>.bc-chip:nth-child(-n+4),.impact-kpi-grid>.impact-kpi-card:nth-child(-n+4){grid-column:span 1}.bc-stats-chips>.bc-chip:last-child,.impact-kpi-grid>.impact-kpi-card:last-child{grid-column:1/-1}.impact-kpi-grid .impact-kpi-value{font-size:1.65rem}}
+</style>
+<style>
+/* Institutional recognition — uses the Awards page design tokens. */
+#institutional-recognition { scroll-margin-top: 100px; }
+.recognition-intro { max-width: 760px; margin: 0 auto; color: var(--text-secondary); line-height: 1.75; }
+.recognition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); align-items: stretch; }
+.recognition-card { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; padding: clamp(16px, 3vw, 28px); }
+.recognition-card h3 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.35; }
+.recognition-card p { margin: 0; color: var(--text-secondary); line-height: 1.65; }
+.recognition-meta { color: var(--accent-gold-light); font: 600 0.72rem/1.5 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.recognition-preview { display: flex; align-items: center; justify-content: center; height: clamp(280px, 36vw, 470px); background: var(--bg-primary); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: var(--space-3); overflow: hidden; }
+.recognition-preview img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 3px; }
+.recognition-preview:hover { border-color: var(--accent-gold); }
+.recognition-card a:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 4px; }
+.recognition-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: auto; }
+.recognition-actions .btn-secondary { justify-content: center; white-space: normal; text-align: center; }
+.recognition-credit { margin-top: var(--space-6); text-align: center; color: var(--text-secondary); font-size: .875rem; line-height: 1.7; }
+@media (max-width: 720px) { .recognition-grid { grid-template-columns: 1fr; } .recognition-preview { height: clamp(300px, 100vw, 440px); } }
+@media (max-width: 380px) { .recognition-actions .btn-secondary { width: 100%; padding-inline: 10px; } }
 </style>
 </head>
 <body>
@@ -64,6 +83,7 @@
 <div class="hero-buttons" style="margin-top: 1.25rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
 <a class="btn-primary" href="#best-chapter"><i class="fas fa-trophy"></i> Best Chapter Award</a>
 <a class="btn-secondary" href="#reports"><i class="fas fa-chart-pie"></i> Reports &amp; Analytics</a>
+<a class="btn-secondary" href="#institutional-recognition"><i class="fas fa-award" aria-hidden="true"></i> Institutional Recognition</a>
 </div>
 </div>
 </header>
@@ -378,6 +398,34 @@
 </div>
 </div>
 </div>
+</div>
+</section>
+<!-- INSTITUTIONAL RECOGNITION -->
+<section class="section-padding impact-section spatial-scene" id="institutional-recognition" aria-labelledby="recognition-title">
+<div class="container">
+<div class="section-header text-center">
+<span class="hero-pretitle">INTER-INSTITUTIONAL COLLABORATION // 2026</span>
+<h2 id="recognition-title">Institutional Recognition</h2>
+<span class="subtitle">Recognised Beyond Our Campus</span>
+<p class="recognition-intro" style="margin-top:1rem">Our work in chapter mentorship, competitive programming and student-led platform development has been formally recognised by fellow institutions. These letters of appreciation acknowledge our collaboration through CodePulse and CodeArena.</p>
+</div>
+<div class="recognition-grid">
+<article class="impact-card recognition-card">
+<span class="recognition-meta"><i class="fas fa-award" aria-hidden="true"></i> Letter of Appreciation · 27 October 2026</span>
+<h3>Rajalakshmi Institute of Technology (RIT)</h3>
+<a class="recognition-preview" href="assets/recognition/rit-letter-of-appreciation.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open RIT letter of appreciation (PDF, new tab)"><img src="assets/recognition/rit-letter-preview.webp" alt="Original RIT Letter of Appreciation for CodePulse, dated 27 October 2026" loading="lazy" decoding="async"/></a>
+<p>RIT recognised our chapter for guidance on ACM chapter administration, online support meetings and the successful CodePulse contest held on 11 October 2026 using the student-developed CodeArena platform.</p>
+<div class="recognition-actions"><a class="btn-secondary" href="assets/recognition/rit-letter-of-appreciation.pdf" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-pdf" aria-hidden="true"></i> View Letter (PDF)</a><a class="btn-secondary" href="assets/recognition/rit-letter-of-appreciation.pdf" download><i class="fas fa-download" aria-hidden="true"></i> Download</a></div>
+</article>
+<article class="impact-card recognition-card">
+<span class="recognition-meta"><i class="fas fa-award" aria-hidden="true"></i> Certificate of Appreciation · 23 October 2026</span>
+<h3>Vel Tech High Tech</h3>
+<a class="recognition-preview" href="assets/recognition/vel-tech-certificate-of-appreciation.png" target="_blank" rel="noopener noreferrer" aria-label="Open Vel Tech High Tech certificate of appreciation (image, new tab)"><img src="assets/recognition/vel-tech-certificate-preview.webp" alt="Vel Tech High Tech Certificate of Appreciation for Code Pulse, dated 23 October 2026" loading="lazy" decoding="async"/></a>
+<p>Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College acknowledged our chapter administration support, student coordination and the successful CodePulse contest conducted on 6 October 2026 through CodeArena.</p>
+<div class="recognition-actions"><a class="btn-secondary" href="assets/recognition/vel-tech-certificate-of-appreciation.png" target="_blank" rel="noopener noreferrer"><i class="fas fa-file-image" aria-hidden="true"></i> View Certificate</a><a class="btn-secondary" href="assets/recognition/vel-tech-certificate-of-appreciation.png" download><i class="fas fa-download" aria-hidden="true"></i> Download</a></div>
+</article>
+</div>
+<p class="recognition-credit">Both institutions acknowledged the guidance of Faculty Coordinator Dr. T. Subbulakshmi and the contributions of Student Coordinators Adithyan P and Sidharth M.</p>
 </div>
 </section>
 <!-- FOOTER -->
