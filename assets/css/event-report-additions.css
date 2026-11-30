@@ -1,0 +1,17 @@
+/* Only the no-poster event identity treatment; all primary layout comes from the existing style.css. */
+.event-title-art{width:100%;min-height:320px;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:center;gap:1.25rem;padding:clamp(1.5rem,4vw,3rem);background:radial-gradient(ellipse at 10% 0%,var(--bg-surface,#172442),var(--bg-primary,#060913));border:1px solid var(--border-strong);border-radius:var(--radius-xl,20px);color:var(--text-primary);overflow-wrap:anywhere;box-shadow:0 12px 40px rgba(0,0,0,.35);}
+.event-title-art strong{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,3.2rem);line-height:1.1;color:var(--accent-gold);}
+.event-title-art span,.event-title-art small{font-size:.85rem;letter-spacing:.08em;color:var(--text-secondary);}
+@media(max-width:768px){.event-title-art{min-height:220px;}}
+
+/* Scope the reference report template adjustments to the eight new event reports. */
+.acm-event-report .hero-split-text,.acm-event-report .hero-split-image{min-width:0;}
+.acm-event-report .hero-split-text h1{overflow-wrap:anywhere;}
+.acm-event-report .hero-split-image{width:100%;max-width:100%;}
+.acm-event-report .hero-split-image img{width:100%;max-height:560px;object-fit:contain;}
+.acm-event-report .event-title-art{aspect-ratio:4/3;}
+.acm-event-report .event-title-art strong{font-size:clamp(1.6rem,3vw,2.8rem);}
+.acm-event-report .event-gallery-flex .gallery-event-card{min-width:0;}
+.acm-event-report .event-gallery-flex .gallery-event-image{display:block;}
+.acm-event-report .report-content a{color:var(--accent-gold);text-decoration:underline;text-underline-offset:3px;}
+@media(max-width:768px){.acm-event-report .hero-split-image img{max-height:420px;}.acm-event-report .hero-split-image{margin-inline:auto;}.acm-event-report .event-gallery-flex .gallery-event-card{flex-basis:100%;}}
