@@ -34,7 +34,6 @@
 [data-event-scope="internal"]{--role-accent:var(--accent-cyan);--role-border:rgba(34,211,238,.52);--role-fill:rgba(34,211,238,.08);}
 [data-event-scope="external"]{--role-accent:#c4a5ff;--role-border:rgba(168,85,247,.54);--role-fill:rgba(168,85,247,.10);}
 [data-event-scope="celebration"]{--role-accent:#6ee7b7;--role-border:rgba(16,185,129,.50);--role-fill:rgba(16,185,129,.09);}
-[data-event-scope="review"]{--role-accent:#b0b8c8;--role-border:rgba(161,161,170,.34);--role-fill:rgba(161,161,170,.06);}
 .timeline-entry[data-event-scope] .timeline-card{border:1px solid var(--role-border);border-left:3px solid var(--role-accent);background:linear-gradient(110deg,var(--role-fill),transparent 68%),var(--bg-elevated);}
 .timeline-entry[data-event-scope]::after{background:var(--role-accent);}
 .timeline-entry[data-event-scope] .entry-date{color:var(--role-accent);}
@@ -44,7 +43,6 @@
 .acm-scope-tabs [data-scope-filter="internal"][aria-pressed="true"]{color:var(--accent-cyan);border-color:var(--accent-cyan);background:var(--accent-cyan-dim);}
 .acm-scope-tabs [data-scope-filter="external"][aria-pressed="true"]{color:#c4a5ff;border-color:#a855f7;background:rgba(168,85,247,.12);}
 .acm-scope-tabs [data-scope-filter="celebration"][aria-pressed="true"]{color:#6ee7b7;border-color:var(--accent-emerald);background:rgba(16,185,129,.12);}
-.acm-scope-tabs [data-scope-filter="review"][aria-pressed="true"]{color:#cbd5e1;border-color:#94a3b8;background:rgba(148,163,184,.12);}
 
 /* Compact, visible classification key and legible filter controls. */
 .acm-event-controls{padding:var(--space-5);border:1px solid var(--border-default);border-radius:var(--radius-lg);background:var(--bg-secondary);}
