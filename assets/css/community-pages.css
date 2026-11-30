@@ -53,3 +53,20 @@
 .acm-community-page .resource-tile .resource-credit{color:var(--accent-gold-light);font-size:.8rem;font-weight:600;line-height:1.5;}
 @media(max-width:768px){.acm-community-page .path-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:420px){.acm-community-page .path-grid{grid-template-columns:1fr;}}
+
+/* Give the two faculty learning tools the first full-width row of the directory. */
+.acm-community-page .learning-hero{margin-bottom:0;}
+.acm-community-page #resources .section-container{padding-top:var(--space-8);}
+.acm-community-page .controls{padding:var(--space-4);border:1px solid var(--border-default);border-radius:var(--radius-lg);background:var(--bg-secondary);}
+.acm-community-page .controls .filter-tab-btn{color:var(--text-secondary);}
+.acm-community-page .controls .filter-tab-btn[aria-pressed="true"]{color:var(--accent-gold);border-color:var(--accent-gold);}
+.acm-community-page .resource-tile.featured-learning{padding:var(--space-6);border-color:var(--border-accent);box-shadow:var(--shadow-md);}
+.acm-community-page .featured-learning h3{font-size:1.3rem;}
+.acm-community-page .featured-learning .btn{color:var(--accent-gold-light);border-color:var(--border-accent);}
+@media(min-width:1025px){
+.acm-community-page .resource-grid{grid-template-columns:repeat(6,minmax(0,1fr));}
+.acm-community-page .resource-tile{grid-column:span 2;}
+.acm-community-page .featured-learning{grid-column:span 3;}
+}
+@media(max-width:1024px) and (min-width:641px){.acm-community-page .resource-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:640px){.acm-community-page .resource-grid{grid-template-columns:minmax(0,1fr);}.acm-community-page .controls{padding:var(--space-3);}}

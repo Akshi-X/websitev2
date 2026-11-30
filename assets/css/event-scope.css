@@ -45,3 +45,15 @@
 .acm-scope-tabs [data-scope-filter="external"][aria-pressed="true"]{color:#c4a5ff;border-color:#a855f7;background:rgba(168,85,247,.12);}
 .acm-scope-tabs [data-scope-filter="celebration"][aria-pressed="true"]{color:#6ee7b7;border-color:var(--accent-emerald);background:rgba(16,185,129,.12);}
 .acm-scope-tabs [data-scope-filter="review"][aria-pressed="true"]{color:#cbd5e1;border-color:#94a3b8;background:rgba(148,163,184,.12);}
+
+/* Compact, visible classification key and legible filter controls. */
+.acm-event-controls{padding:var(--space-5);border:1px solid var(--border-default);border-radius:var(--radius-lg);background:var(--bg-secondary);}
+.acm-role-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.65rem 0;}
+.acm-role-legend span{display:inline-flex;align-items:center;gap:.4rem;color:var(--role-accent);font-size:.75rem;font-weight:600;}
+.acm-role-legend i{width:9px;height:9px;flex:none;border-radius:50%;background:var(--role-accent);}
+.acm-event-controls .acm-filter-hint{font-size:.75rem;margin-top:.8rem;}
+.acm-scope-tabs .filter-tab-btn,.acm-category-tabs .filter-tab-btn{color:var(--text-secondary);min-height:36px;}
+.acm-scope-tabs .filter-tab-btn:focus-visible,.acm-category-tabs .filter-tab-btn:focus-visible{outline:2px solid var(--accent-gold);outline-offset:3px;}
+.acm-event-controls .acm-filter-status{margin-bottom:0;}
+.timeline-entry[data-event-scope] .timeline-card{box-shadow:var(--shadow-sm);}
+@media(max-width:480px){.acm-event-controls{padding:var(--space-4);}.acm-role-legend{gap:.35rem .8rem;}}
