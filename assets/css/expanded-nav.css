@@ -1,0 +1,11 @@
+/* Only navbars receiving the new root links get this responsive adjustment. */
+@media (min-width: 1101px) { .navbar.acm-expanded .navbar-menu a { padding-inline:clamp(.38rem,.65vw,.74rem); } }
+@media (min-width: 769px) and (max-width: 1100px) {
+.navbar.acm-expanded {width:min(520px,calc(100% - 1.5rem));max-width:520px;justify-content:space-between;gap:.5rem;padding:.45rem .8rem;}
+.navbar.acm-expanded .navbar-toggle{display:inline-flex!important;align-items:center;justify-content:center;cursor:pointer;min-width:40px;min-height:40px;color:var(--text-primary,#fff);background:transparent;border:1px solid var(--border-default,#243858);border-radius:8px;}
+.navbar.acm-expanded .navbar-menu{display:none!important;position:absolute;top:calc(100% + .5rem);left:0;right:0;width:100%;max-height:70vh;overflow:auto;flex-direction:column;align-items:stretch;gap:.2rem;padding:.6rem;background:rgba(11,17,32,.98);border:1px solid var(--border-default,#243858);border-radius:16px;}
+.navbar.acm-expanded .navbar-menu.active{display:flex!important;opacity:1;visibility:visible;transform:none;pointer-events:auto;}
+.navbar.acm-expanded .navbar-menu li a{display:block;padding:.6rem 1rem;}
+.navbar.acm-expanded .navbar-btn-join.desktop{display:none!important;}
+.navbar.acm-expanded .mobile-join-item{display:block!important;}
+}
