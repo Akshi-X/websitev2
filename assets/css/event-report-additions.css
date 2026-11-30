@@ -15,3 +15,22 @@
 .acm-event-report .event-gallery-flex .gallery-event-image{display:block;}
 .acm-event-report .report-content a{color:var(--accent-gold);text-decoration:underline;text-underline-offset:3px;}
 @media(max-width:768px){.acm-event-report .hero-split-image img{max-height:420px;}.acm-event-report .hero-split-image{margin-inline:auto;}.acm-event-report .event-gallery-flex .gallery-event-card{flex-basis:100%;}}
+/* Shared Prompt to Prototype report hierarchy. */
+.acm-event-report .hero-split-text .event-date{display:inline-block;margin-bottom:1rem;color:var(--accent-cyan,#22d3ee);font-size:.9rem;font-weight:700;letter-spacing:.08em;}
+.acm-event-report .report-meta{display:flex;flex-wrap:wrap;gap:.6rem 1.15rem;margin-top:1.35rem;color:var(--text-secondary);font-size:.9rem;}
+.acm-event-report .report-meta span{padding:.35rem .6rem;border:1px solid var(--border-default);border-radius:8px;}
+.acm-event-report .report-inner{max-width:960px;margin-inline:auto;}
+.acm-event-report .report-back{margin-bottom:1.8rem;}
+.acm-event-report .report-content{font-size:1.04rem;line-height:1.8;color:var(--text-secondary);}
+.acm-event-report .report-content h3{color:var(--text-primary);margin:1.4rem 0 .65rem;}
+.acm-event-report .report-content p{margin-bottom:1rem;}
+.acm-event-report .report-content li{margin-bottom:.55rem;}
+.acm-event-report .report-content ul,.acm-event-report .report-content ol{padding-left:1.4rem;}
+.acm-event-report .report-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem;align-items:start;}
+.acm-event-report .report-grid .card{height:100%;min-width:0;padding:1.15rem;}
+.acm-event-report .report-grid h3{margin-top:0;}
+.acm-event-report .report-inline-image{display:block;max-width:100%;height:auto;border-radius:12px;margin:1rem auto;}
+.acm-event-report .report-content table{width:100%;display:block;overflow:auto;}
+.acm-event-report .report-content .card{min-width:0;overflow-wrap:anywhere;}
+.acm-event-report .standard-report-section{padding-block:clamp(2.25rem,5vw,4rem);}
+@media(max-width:768px){.acm-event-report .report-content{font-size:.97rem;}.acm-event-report .hero-split-text h1{font-size:clamp(2rem,8vw,3.1rem);}}
