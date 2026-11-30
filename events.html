@@ -46,7 +46,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
     <link rel="stylesheet" href="assets/css/style.css?v=20260906" />
     <link rel="stylesheet" href="assets/css/expanded-nav.css" />
-    <link rel="stylesheet" href="assets/css/event-scope.css" />
+    <link rel="stylesheet" href="assets/css/event-scope.css?v=20261130" />
 </head>
 
 <body>
@@ -99,7 +99,7 @@
                     <span class="timeline-subtitle">Our Journey So Far</span>
                 </div>
 
-                <div class="acm-event-controls"><p>Filter by the chapter’s organizing role. External / supported includes documented collaborative or supported initiatives; it does not necessarily mean an off-campus venue. Other includes campus participation and roles that still require confirmation.</p><div class="acm-scope-tabs" role="group" aria-label="Filter timeline by organizing role"><button type="button" class="filter-tab-btn active" data-scope-filter="all" aria-pressed="true">All events</button><button type="button" class="filter-tab-btn" data-scope-filter="internal" aria-pressed="false">Internal events</button><button type="button" class="filter-tab-btn" data-scope-filter="external" aria-pressed="false">External / supported</button><button type="button" class="filter-tab-btn" data-scope-filter="review" aria-pressed="false">Other / role to confirm</button></div><p class="acm-filter-status" data-scope-status role="status"></p></div>
+                <div class="acm-event-controls"><p>Filter by the chapter’s organizing role. External / supported includes documented collaborative or supported initiatives; it does not necessarily mean an off-campus venue. Celebrations are chapter gatherings and recognition milestones. Other includes campus participation and roles that still require confirmation.</p><div class="acm-scope-tabs" role="group" aria-label="Filter timeline by organizing role or celebration"><button type="button" class="filter-tab-btn active" data-scope-filter="all" aria-pressed="true">All events</button><button type="button" class="filter-tab-btn" data-scope-filter="internal" aria-pressed="false">Internal events</button><button type="button" class="filter-tab-btn" data-scope-filter="external" aria-pressed="false">External / supported</button><button type="button" class="filter-tab-btn" data-scope-filter="celebration" aria-pressed="false">Celebrations</button><button type="button" class="filter-tab-btn" data-scope-filter="review" aria-pressed="false">Other / role to confirm</button></div><p class="acm-filter-status" data-scope-status role="status"></p></div>
                 <div class="alternating-timeline">
                     <div class="timeline-entry left" data-event-scope="external">
                         <div class="timeline-card">
@@ -274,7 +274,17 @@
                         </div>
                     </div>
 
-                    <div class="timeline-entry left" data-event-scope="internal">
+                    <div class="timeline-entry left" data-event-scope="celebration">
+                        <div class="timeline-card">
+                            <span class="entry-date">Apr 7, 2026</span>
+                            <h3 class="entry-title">ACM Best Chapter Felicitation</h3>
+                            <span class="acm-role">Celebration · Chapter life</span>
+                            <p class="entry-desc">University Day recognition celebrating the chapter’s achievement at VIT Chennai.</p>
+                            <a href="events/acm-best-chapter-felicitation.html" class="btn-timeline-outline">view details</a>
+                        </div>
+                    </div>
+
+                    <div class="timeline-entry right" data-event-scope="internal">
                         <div class="timeline-card">
                             <span class="entry-date">Mar 24, 2026</span>
                             <h3 class="entry-title">Server Surfers – CTF</h3>
@@ -285,7 +295,7 @@
                         </div>
                     </div>
 
-                    <div class="timeline-entry right" data-event-scope="internal">
+                    <div class="timeline-entry left" data-event-scope="internal">
                         <div class="timeline-card">
                             <span class="entry-date">Mar 7, 2026</span>
                             <h3 class="entry-title">CodePulse – March Edition</h3>
@@ -293,6 +303,16 @@
                             <p class="entry-desc">High-stakes algorithmic contest designed to test problem-solving,
                                 optimal data structures, and edge-case execution under strict time limits.</p>
                             <a href="events/code_pulse_march_2026.html" class="btn-timeline-outline">view details</a>
+                        </div>
+                    </div>
+
+                    <div class="timeline-entry right" data-event-scope="celebration">
+                        <div class="timeline-card">
+                            <span class="entry-date">Dec 17, 2025</span>
+                            <h3 class="entry-title">Hour of AI – Pizza Party</h3>
+                            <span class="acm-role">Celebration · Chapter life</span>
+                            <p class="entry-desc">Chapter community gathering following Hour of AI, with 25 reported participants.</p>
+                            <a href="events/hour-of-ai-pizza-party.html" class="btn-timeline-outline">view details</a>
                         </div>
                     </div>
 
@@ -398,15 +418,29 @@
                 </div>
 
                 <!-- CATEGORY FILTER TABS -->
-                <div class="acm-event-controls"><p>Filter by the chapter’s organizing role. External / supported includes documented collaborative or supported initiatives; it does not necessarily mean an off-campus venue. Other includes campus participation and roles that still require confirmation.</p><div class="acm-scope-tabs" role="group" aria-label="Filter gallery by organizing role"><button type="button" class="filter-tab-btn active" data-scope-filter="all" aria-pressed="true">All events</button><button type="button" class="filter-tab-btn" data-scope-filter="internal" aria-pressed="false">Internal events</button><button type="button" class="filter-tab-btn" data-scope-filter="external" aria-pressed="false">External / supported</button><button type="button" class="filter-tab-btn" data-scope-filter="review" aria-pressed="false">Other / role to confirm</button></div><p class="acm-filter-status" data-gallery-status role="status"></p></div>
+                <div class="acm-event-controls"><p>Filter by the chapter’s organizing role. External / supported includes documented collaborative or supported initiatives; it does not necessarily mean an off-campus venue. Celebrations are chapter gatherings and recognition milestones. Other includes campus participation and roles that still require confirmation.</p><div class="acm-scope-tabs" role="group" aria-label="Filter gallery by organizing role or celebration"><button type="button" class="filter-tab-btn active" data-scope-filter="all" aria-pressed="true">All events</button><button type="button" class="filter-tab-btn" data-scope-filter="internal" aria-pressed="false">Internal events</button><button type="button" class="filter-tab-btn" data-scope-filter="external" aria-pressed="false">External / supported</button><button type="button" class="filter-tab-btn" data-scope-filter="celebration" aria-pressed="false">Celebrations</button><button type="button" class="filter-tab-btn" data-scope-filter="review" aria-pressed="false">Other / role to confirm</button></div><p class="acm-filter-status" data-gallery-status role="status"></p></div>
                 <div class="acm-category-tabs" role="group" aria-label="Filter featured events by topic">
                     <button class="filter-tab-btn active" data-category="all">All Events</button>
                     <button class="filter-tab-btn" data-category="hackathon">Hackathons &amp; Contests</button>
                     <button class="filter-tab-btn" data-category="workshop">Workshops</button>
                     <button class="filter-tab-btn" data-category="talk">Keynotes &amp; Visits</button>
+                    <button class="filter-tab-btn" data-category="celebration">Celebrations</button>
                 </div>
 
                 <div class="luxury-gallery-grid">
+                    <a href="events/acm-best-chapter-felicitation.html" class="gallery-event-card" data-category="celebration" data-event-scope="celebration">
+                        <div class="gallery-image-wrapper">
+                            <img src="events/event-img/acm-best-chapter-felicitation/photo-01.webp" alt="ACM Best Chapter Felicitation" loading="lazy" />
+                            <div class="gallery-overlay"><h3>ACM Best Chapter Felicitation</h3><span class="acm-role">Celebration · Chapter life</span><span class="btn-gallery">Details</span></div>
+                        </div>
+                    </a>
+
+                    <a href="events/hour-of-ai-pizza-party.html" class="gallery-event-card" data-category="celebration" data-event-scope="celebration">
+                        <div class="gallery-image-wrapper">
+                            <img src="events/event-img/hour-of-ai-pizza-party/photo-01.webp" alt="Hour of AI – Pizza Party" loading="lazy" />
+                            <div class="gallery-overlay"><h3>Hour of AI – Pizza Party</h3><span class="acm-role">Celebration · Chapter life</span><span class="btn-gallery">Details</span></div>
+                        </div>
+                    </a>
                     <a href="events/rit-codepulse.html" class="gallery-event-card" data-category="hackathon" data-event-scope="external">
                         <div class="gallery-image-wrapper"><div class="acm-typographic-art" aria-hidden="true">RIT CodePulse</div>
                             <div class="gallery-overlay"><h3>RIT CodePulse</h3><span class="acm-role">External / supported · Collaborative</span><span class="btn-gallery">Details</span></div>
