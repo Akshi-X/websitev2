@@ -20,5 +20,5 @@
 }
 @media(max-width:350px){.navbar.acm-expanded .navbar-logo{font-size:.77rem;gap:.35rem;}.navbar.acm-expanded .navbar-logo img{width:30px;height:30px;}}
 
-/* Match the chapter name to the primary brand text. */
-.navbar.acm-expanded .navbar-logo span{color:var(--text-primary,#fafafa);font-weight:inherit;}
+/* Style the chapter name in shiny metallic gold while keeping ACM white. */
+.navbar.acm-expanded .navbar-logo span{background:linear-gradient(135deg,#fff3c4 0%,#fcd34d 28%,#f59e0b 65%,#fde68a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 8px rgba(251,191,36,.28));font-weight:inherit;}

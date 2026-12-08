@@ -334,7 +334,12 @@ strong { color: var(--text-primary); font-weight: 600; }
 }
 
 .navbar-logo span {
-  color: var(--text-primary);
+  background: linear-gradient(135deg, #fff3c4 0%, #fcd34d 28%, #f59e0b 65%, #fde68a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.28));
   font-weight: inherit;
 }
 
