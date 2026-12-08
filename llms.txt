@@ -14,7 +14,7 @@ Awarded the "Best Technical Chapter" in the VIT Chennai Campus for the academic 
 - **Cybersecurity Workshop 2026 (`/cybersecurity-workshop/`)**: A five-day international online cybersecurity workshop (September 14–18, 2026) featuring industry keynote speakers and daily hands-on CTF challenges.
 - **Team (`/team.html`)**: The dedicated faculty and student leadership team behind the chapter.
 - **Awards (`/awards.html`)**: Our "Road to Excellence" journey highlighting our achievements, including the Asia Book of Records recognition.
-- **Blogs & Newsletters (`/blogs-newsletters.html`)**: A centralized hub for our technical publications, project outcomes, and chapter newsletters.
+- **Publications (`/blogs-newsletters.html`)**: A centralized hub for our technical publications, project outcomes, and chapter newsletters.
 - **Annual Newsletter (`/newsletterAY25.html`)**: Comprehensive yearly newsletter publication reviewing all chapter events, workshops, and achievements.
 - **Contact (`/contact.html`)**: Ways to reach out to us and our social media links.
 
@@ -30,3 +30,6 @@ This website is open-source. If you are reading this to understand the structure
 ## Contact
 Email: vitcc.acmsc@vit.ac.in
 GitHub: https://github.com/vitccacm
+
+- **LearnHub (`/knowledge-hub.html`)**: Featured learning tools credited to Dr. T. Subbulakshmi, official ACM resources and chapter publications and repositories.
+- **Celebrations (`/celebrations.html`)**: Chapter gatherings and recognition milestones.

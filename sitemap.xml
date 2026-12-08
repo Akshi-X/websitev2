@@ -144,4 +144,35 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://vitchennai.acm.org/knowledge-hub.html</loc>
+  </url>
+  <url>
+    <loc>https://vitchennai.acm.org/celebrations.html</loc>
+  </url>
+  <url>
+    <loc>https://vitchennai.acm.org/events/rit-codepulse.html</loc>
+  </url>
+  <url>
+    <loc>https://vitchennai.acm.org/events/technical-guest-lecture.html</loc>
+  </url>
+  <url>
+    <loc>https://vitchennai.acm.org/events/veltech-inauguration.html</loc>
+  </url>
+  <url>
+    <loc>https://vitchennai.acm.org/events/veltech-codepulse.html</loc>
+  </url>
+  <url>
+    <loc>https://vitchennai.acm.org/events/fisat-codepulse.html</loc>
+  </url>
+  <url>
+    <loc>https://vitchennai.acm.org/events/codepulse-august.html</loc>
+  </url>
+  <url>
+    <loc>https://vitchennai.acm.org/events/acm-best-chapter-felicitation.html</loc>
+  </url>
+  <url>
+    <loc>https://vitchennai.acm.org/events/hour-of-ai-pizza-party.html</loc>
+  </url>
+  <url><loc>https://vitchennai.acm.org/events/rit-inauguration.html</loc></url>
 </urlset>

@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KQJG4HGBW0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-KQJG4HGBW0');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Server Surfers - ACM VIT Chennai</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ACM Student Chapter VIT Chennai">
+  <meta name="description"
+    content="Server Surfers 2026 was a one-day cybersecurity event by ACM Student Chapter, VIT Chennai. It featured keynote insights, KIPS simulation, and an intense CTF challenge, engaging participants in practical cyber defense scenarios.">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #04060f;
+      --bg2: #080d1a;
+      --bg3: #0c1224;
+      --gold: #f5c518;
+      --blue: #3a7bd5;
+      --blue-bright: #5a9bf5;
+      --text: #c8daf0;
+      --muted: #5a7a9a;
+      --border: #1a2e52;
+      --border2: #243858;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(34, 56, 102, 0.28) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 56, 102, 0.28) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .container {
+      width: min(1120px, 92vw);
+      margin-inline: auto;
+    }
+
+    .mono {
+      font-family: 'Share Tech Mono', monospace;
+      letter-spacing: 0.08em;
+    }
+
+    .section {
+      padding: 86px 0;
+    }
+
+    .section-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--blue-bright);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.9rem, 4.8vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 740px;
+      font-size: 1.05rem;
+    }
+
+    .divider {
+      width: 70px;
+      height: 2px;
+      background: var(--gold);
+      margin-top: 18px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .navbar {
+      position: fixed;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1040px, calc(100% - 1.2rem));
+      z-index: 100;
+      border: 1px solid rgba(80, 125, 199, 0.35);
+      background: rgba(5, 14, 33, 0.9);
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.7rem 1.2rem;
+    }
+
+    .navbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #f3f7ff;
+      font-weight: 700;
+      font-size: 1.65rem;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .navbar-logo img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .navbar-logo span {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .navbar-menu {
+      list-style: none;
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .navbar-menu a {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.88rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #cfdcf1;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .navbar-menu a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.2s;
+    }
+
+    .navbar-menu a:hover,
+    .navbar-menu a.active {
+      color: #ffffff;
+    }
+
+    .navbar-menu a:hover::after,
+    .navbar-menu a.active::after {
+      width: 100%;
+    }
+
+    .navbar-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      background: rgba(8, 16, 31, 0.9);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    #hero {
+      min-height: 100vh;
+      padding: 124px 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shape-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(34, 56, 102, 0.45) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 56, 102, 0.45) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .shape-grid::after {
+      content: '';
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      background: rgba(245, 197, 24, 0.12);
+      border: 1px solid rgba(245, 197, 24, 0.35);
+      top: 18%;
+      left: 14%;
+      animation: drift 10s ease-in-out infinite;
+    }
+
+    @keyframes drift {
+
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      50% {
+        transform: translate(480px, 170px);
+      }
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(90, 155, 245, 0.42);
+      background: rgba(58, 123, 213, 0.14);
+      border-radius: 999px;
+      padding: 7px 15px;
+      color: #a7c8ff;
+      font-size: 0.77rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.2rem, 7vw, 4.8rem);
+      line-height: 0.95;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 24px;
+      font-size: 1.05rem;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .meta-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(12, 20, 38, 0.82);
+      padding: 11px 12px;
+    }
+
+    .meta-card small {
+      display: block;
+      color: #89a8d8;
+      font-family: 'Share Tech Mono', monospace;
+      letter-spacing: 0.1em;
+      font-size: 0.64rem;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .meta-card strong {
+      font-size: 0.9rem;
+      color: #e8f1ff;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 11px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 8px;
+      padding: 12px 18px;
+      border: 1px solid var(--border2);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue-bright);
+    }
+
+    .btn-primary {
+      background: #1e4db7;
+      color: #fff;
+      border-color: #3e72d8;
+    }
+
+    .btn-outline {
+      background: rgba(11, 18, 34, 0.9);
+      color: #d9e6ff;
+    }
+
+    .hero-poster {
+      width: min(340px, 84vw);
+      margin-left: auto;
+      perspective: 1200px;
+    }
+
+    .poster-3d {
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      background: rgba(10, 16, 29, 0.95);
+      padding: 12px;
+      transform: rotateY(-14deg) rotateX(5deg);
+      transform-origin: center;
+      box-shadow:
+        16px 18px 30px rgba(0, 0, 0, 0.42),
+        -1px 0 0 rgba(90, 135, 219, 0.3) inset;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .poster-3d:hover {
+      transform: rotateY(-8deg) rotateX(3deg) translateY(-4px);
+      box-shadow:
+        20px 24px 34px rgba(0, 0, 0, 0.46),
+        -1px 0 0 rgba(90, 135, 219, 0.42) inset;
+    }
+
+    .poster-3d img {
+      aspect-ratio: 3/4;
+      object-fit: contain;
+      background: #0b1328;
+      border-radius: 8px;
+    }
+
+    #highlights {
+      background: rgba(8, 13, 26, 0.72);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .media-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .media-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg3);
+      overflow: hidden;
+    }
+
+    .media-card img,
+    .media-card video {
+      aspect-ratio: 16/10;
+      object-fit: cover;
+    }
+
+    #speaker {
+      background: rgba(4, 6, 15, 0.74);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .speaker-layout {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    .speaker-media,
+    .speaker-content {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(12, 18, 35, 0.92);
+      overflow: hidden;
+    }
+
+    .speaker-media {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      overflow: visible;
+      display: grid;
+      place-items: center;
+      padding: 6px;
+    }
+
+    .speaker-media img {
+      width: 172px;
+      height: 172px;
+      min-height: 0;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--border2);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .speaker-content {
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .speaker-content h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.06rem;
+      color: #ffffff;
+    }
+
+    .speaker-content p {
+      color: #bfd1ea;
+      line-height: 1.78;
+    }
+
+    #report {
+      background: rgba(4, 6, 15, 0.74);
+    }
+
+    .report-box {
+      margin-top: 26px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(12, 18, 35, 0.92);
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .report-box p {
+      color: #bfd1ea;
+      line-height: 1.75;
+    }
+
+    .report-note {
+      border: 1px solid rgba(245, 197, 24, 0.35);
+      background: rgba(245, 197, 24, 0.08);
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: #f2dd89;
+      font-size: 0.9rem;
+    }
+
+    .coordinator-strip {
+      margin-top: 8px;
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      background: rgba(8, 13, 26, 0.92);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .coordinator-strip h4 {
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.86rem;
+      margin-bottom: 8px;
+    }
+
+    .coordinator-strip p {
+      margin: 0;
+      color: #e7f1ff;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    #feedback {
+      background: rgba(8, 13, 26, 0.74);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .feedback-layout {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(12, 18, 36, 0.9);
+      padding: 18px;
+    }
+
+    .panel h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .ring-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ring {
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+      background: rgba(9, 15, 28, 0.8);
+    }
+
+    .ring-chart {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(var(--blue-bright) calc(var(--p, 0) * 1%), rgba(45, 65, 106, 0.55) 0);
+      position: relative;
+    }
+
+    .ring-chart::before {
+      content: '';
+      position: absolute;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+    }
+
+    .ring-chart b {
+      position: relative;
+      z-index: 1;
+      font-family: 'Orbitron', sans-serif;
+      color: #f8fbff;
+      font-size: 1.08rem;
+    }
+
+    .ring p {
+      color: #bfd2ee;
+      font-size: 0.9rem;
+    }
+
+    .bars {
+      display: grid;
+      gap: 12px;
+    }
+
+    .bar-row {
+      display: grid;
+      gap: 6px;
+    }
+
+    .bar-row span {
+      display: flex;
+      justify-content: space-between;
+      color: #d5e2f7;
+      font-size: 0.86rem;
+    }
+
+    .track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(34, 52, 89, 0.8);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0;
+      background: #3f86eb;
+      border-radius: inherit;
+      transition: width 1.2s ease;
+    }
+
+    .feedback-notes {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(10, 16, 30, 0.84);
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .feedback-notes h4 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .note {
+      border: 1px solid var(--border2);
+      border-radius: 9px;
+      padding: 9px 10px;
+      color: #bdd0eb;
+      background: rgba(9, 15, 28, 0.8);
+      font-size: 0.92rem;
+    }
+
+    .back-wrap {
+      text-align: center;
+      padding: 30px 0 8px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      background: rgba(9, 15, 28, 0.9);
+      color: #dce7f8;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue-bright);
+    }
+
+    footer {
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+      background: rgba(4, 6, 15, 0.88);
+      padding: 28px 0 34px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 44px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .footer-brand-head img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      padding: 4px;
+      background: rgba(10, 16, 29, 0.95);
+    }
+
+    .footer-brand-name {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--gold);
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .footer-brand-sub {
+      font-family: 'Share Tech Mono', monospace;
+      color: #8ba7d1;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand-desc {
+      color: #afc4e2;
+      font-size: 0.98rem;
+      max-width: 540px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Share Tech Mono', monospace;
+      text-transform: uppercase;
+      color: var(--blue-bright);
+      letter-spacing: 0.2em;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-col a {
+      color: #c7d9f2;
+      font-size: 1.02rem;
+    }
+
+    .footer-col a::before {
+      content: '\203A';
+      margin-right: 8px;
+      color: #6f8dbe;
+    }
+
+    .date-card {
+      margin-top: 18px;
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      background: rgba(9, 16, 33, 0.95);
+      padding: 14px;
+    }
+
+    .date-card small {
+      display: block;
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--blue-bright);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      margin-bottom: 10px;
+    }
+
+    .date-card strong {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      color: var(--gold);
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .date-card span {
+      color: #9cb5da;
+      font-size: 0.95rem;
+    }
+
+    .footer-bottom {
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-socials a {
+      border: 1px solid var(--border2);
+      border-radius: 999px;
+      padding: 8px 11px;
+      color: #cbdcf4;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 980px) {
+
+      .hero-grid,
+      .feedback-layout,
+      .speaker-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .hero-poster {
+        margin-inline: auto;
+      }
+
+      .hero-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .navbar {
+        border-radius: 16px;
+        top: 0.55rem;
+      }
+
+      .navbar-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .navbar-menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        width: min(260px, 90vw);
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+        border: 1px solid var(--border2);
+        border-radius: 14px;
+        background: rgba(5, 13, 28, 0.98);
+        padding: 10px;
+      }
+
+      .navbar-menu.open {
+        display: flex;
+      }
+
+      .navbar-menu a {
+        width: 100%;
+        padding: 9px 10px;
+        border-radius: 9px;
+      }
+
+      .navbar-menu a::after {
+        display: none;
+      }
+
+      .navbar-menu a:hover,
+      .navbar-menu a.active {
+        background: rgba(45, 73, 126, 0.45);
+      }
+
+      #hero {
+        padding-top: 102px;
+      }
+
+      .hero-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .media-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ring-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .speaker-media img {
+        width: 140px;
+        height: 140px;
+      }
+
+      .coordinator-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .poster-3d {
+        transform: none;
+      }
+    }
+
+    .reviews-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .review-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(12, 18, 36, 0.9);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+
+    .review-card::before {
+      content: '\f10d';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      color: rgba(90, 155, 245, 0.15);
+      font-size: 1.8rem;
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(58, 123, 213, 0.14);
+      border: 1px solid rgba(90, 155, 245, 0.42);
+      display: grid;
+      place-items: center;
+      color: var(--blue-bright);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    .review-meta h5 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      color: #e8f1ff;
+      margin-bottom: 2px;
+    }
+
+    .review-meta span {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .review-body {
+      color: #bfd2ee;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .review-keywords {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border2);
+    }
+
+    .keyword-badge {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      background: rgba(58, 123, 213, 0.1);
+      border: 1px solid rgba(90, 155, 245, 0.3);
+      color: #9cb5da;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+  </style>
+<style>
+/* Event outcomes and balanced shared footer */
+.acm-event-outcomes { padding: clamp(32px, 5vw, 64px) 0; }
+.acm-event-outcomes-inner { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+.acm-event-outcomes-card { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--border-default, rgba(0, 190, 240, .25)); border-left: 3px solid var(--accent-gold, #28c8ec); border-radius: 12px; background: var(--bg-secondary, #111827); }
+.acm-event-outcomes-card h2 { font-size: clamp(1.35rem, 2.5vw, 1.7rem); margin: 0 0 14px; color: var(--text-primary, #f3f4f6); line-height: 1.3; }
+.acm-event-outcomes-card p { font-size: 1rem; line-height: 1.8; margin: 0; color: var(--text-secondary, #cbd5e1); }
+
+</style>
+</head>
+
+<body>
+  <nav class="navbar" id="topNav">
+    <a href="../index.html" class="navbar-logo">
+      <img src="../assets/logo.webp" alt="ACM Logo" />
+      ACM <span>VIT Chennai</span>
+    </a>
+    <button class="navbar-toggle" id="navbarToggle" aria-label="Open navigation menu"><i
+        class="fas fa-bars"></i></button>
+    <ul class="navbar-menu" id="navbarMenu">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a class="active" href="../events.html">Events</a></li>
+      <li><a href="../team.html">Team</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div class="shape-grid"></div>
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="hero-badge mono"><i class="fa-solid fa-shield-halved"></i> Event Completed</div>
+        <h1 class="hero-title">Server Surfers<br />2026</h1>
+        <p class="hero-copy">A one-day cybersecurity event by ACM Student Chapter, VIT Chennai with keynote insights,
+          KIPS simulation, and an intense CTF challenge.</p>
+
+        <div class="hero-meta">
+          <div class="meta-card">
+            <small>Date</small>
+            <strong>24 March 2026</strong>
+          </div>
+          <div class="meta-card">
+            <small>Venue</small>
+            <strong>VOC Auditorium</strong>
+          </div>
+          <div class="meta-card">
+            <small>Time</small>
+            <strong>9:30 AM - 5:30 PM</strong>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#highlights" class="btn btn-primary"><i class="fa-solid fa-images"></i> Event Highlights</a>
+          <a href="#feedback" class="btn btn-outline"><i class="fa-solid fa-chart-column"></i> Feedback Insights</a>
+        </div>
+      </div>
+
+      <article class="hero-poster reveal" style="transition-delay:0.1s;">
+        <div class="poster-3d">
+          <img
+            src="event-img/server_surfers/server_surfer_poster.jpeg"
+            alt="Server Surfers poster" />
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="highlights" class="section">
+    <div class="container">
+      <span class="section-tag">Gallery</span>
+      <h2 class="section-title">Event Highlights</h2>
+      <p class="section-lead">Clean media preview from the event. Last card is the session video and autoplays.</p>
+      <div class="divider"></div>
+
+      <div class="media-grid">
+        <article class="media-card reveal">
+          <img
+            src="event-img/server_surfers/gallery-1.jpeg"
+            alt="Opening atmosphere" />
+        </article>
+        <article class="media-card reveal" style="transition-delay:0.06s;">
+          <img
+            src="event-img/server_surfers/gallery-2.jpeg"
+            alt="KIPS rounds" />
+        </article>
+        <article class="media-card reveal" style="transition-delay:0.1s;">
+          <img
+            src="event-img/server_surfers/gallery-3.jpeg"
+            alt="CTF floor" />
+        </article>
+        <article class="media-card reveal" style="transition-delay:0.14s;">
+          <video
+            src="event-img/server_surfers/gallery-4.mp4"
+            autoplay muted loop playsinline preload="metadata" aria-label="Session reel"></video>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="speaker" class="section">
+    <div class="container">
+      <span class="section-tag">Speaker Details</span>
+      <h2 class="section-title">Featured Speaker</h2>
+      <p class="section-lead">Industry-focused session on how modern cybersecurity defense is applied in real
+        organizations.</p>
+      <div class="divider"></div>
+
+      <div class="speaker-layout">
+        <article class="speaker-media reveal">
+          <img
+            src="event-img/server_surfers/speaker.png"
+            alt="Arun Gantayat, Head of Presales at Kaspersky India" />
+        </article>
+
+        <article class="speaker-content reveal" style="transition-delay:0.06s;">
+          <h3>Arun Gantayat - Head of Presales, Kaspersky India</h3>
+          <p>Arun Gantayat, Head of Presales at Kaspersky India, who offered participants an engaging walkthrough of
+            Kaspersky's global cybersecurity ecosystem &mdash; covering the full spectrum of solutions built to combat
+            modern cyber threats. Rather than dwelling on textbook concepts, Gantayat's session spotlighted how
+            organizations actively analyze and respond to evolving cyber risks, giving students a grounded, practical
+            perspective on how cybersecurity strategy operates in the field.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="report" class="section">
+    <div class="container">
+      <span class="section-tag">Event Report</span>
+      <h2 class="section-title">How The Event Went</h2>
+      <p class="section-lead">A complete day-wise summary from registration to closing ceremony.</p>
+      <div class="divider"></div>
+
+      <article class="report-box reveal">
+        <p>The Server Surfers &ndash; Capture The Flag (CTF) Event was conducted with the objective of introducing
+          students to practical cybersecurity concepts through an engaging and competitive environment. The event aimed
+          to enhance participants&rsquo; problem-solving abilities, technical skills, and understanding of real-world
+          security challenges across domains such as web exploitation, cryptography, reverse engineering, and forensics.
+        </p>
+        <p>The session commenced with an insightful keynote lecture delivered by Arun Gantayat from Kaspersky, who
+          shared his expertise on contemporary cybersecurity trends, threat landscapes, and the importance of proactive
+          defense mechanisms in today&rsquo;s digital world. His talk provided participants with valuable industry
+          perspectives and set a strong foundation for the hands-on activities that followed.</p>
+        <p>Following the keynote, participants engaged in an interactive session featuring Kaspersky Interactive
+          Protection Simulation (KIPS), a gamified cybersecurity experience designed to simulate real-world cyberattack
+          scenarios. This activity encouraged teamwork, strategic thinking, and decision-making under pressure, allowing
+          students to experience the dynamics of cybersecurity defense in an immersive format.</p>
+        <p>Subsequently, the Server Surfers CTF competition was conducted from 2:30 P.M. to 4:30 P.M., where
+          participants tackled a series of challenging problems across multiple categories. The competition fostered a
+          spirit of collaboration and innovation, as teams worked together to decode clues, analyze vulnerabilities, and
+          capture flags within the stipulated time.</p>
+        <p>At the conclusion of the competition, winners were announced based on their performance and problem-solving
+          efficiency. The top-performing teams were recognized and awarded, and ACM goodies were distributed to
+          participants as tokens of appreciation and encouragement.</p>
+        <p>Overall, the event successfully achieved its objectives by combining theoretical insights with practical
+          exposure. It provided participants with a comprehensive introduction to cybersecurity, strengthened their
+          analytical thinking, and inspired them to explore further opportunities in the field of information security.
+          Additionally, the event served as a valuable platform for fostering technical curiosity, teamwork, and
+          competitive spirit among students.</p>
+        <div class="coordinator-strip mono">
+          <div>
+            <h4>Faculty Coordinators:</h4>
+            <p>SUBBULAKSHMI T</p>
+          </div>
+          <div>
+            <h4>Student Coordinators:</h4>
+            <p>HAREEKSHITH A S<br />AKSHITH M K</p>
+          </div>
+        </div>
+        <div class="report-note mono">Total runtime: 9:30 AM - 5:30 PM | High engagement across keynote, KIPS, and CTF.
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="feedback" class="section">
+    <div class="container">
+      <span class="section-tag">Feedback Insights</span>
+      <h2 class="section-title">Response Graph</h2>
+      <p class="section-lead">Visual summary of KIPS and CTF responses from participants.</p>
+      <div class="divider"></div>
+
+      <div class="feedback-layout">
+        <article class="panel reveal">
+          <h3>Overall Session Scores</h3>
+          <div class="ring-wrap">
+            <div class="ring">
+              <div class="ring-chart" data-target="91"><b>0%</b></div>
+              <p><strong>KIPS</strong> average rating</p>
+            </div>
+            <div class="ring">
+              <div class="ring-chart" data-target="100"><b>0%</b></div>
+              <p><strong>CTF</strong> overall event rating</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel reveal" style="transition-delay:0.08s;">
+          <h3>Metric Breakdown</h3>
+          <div class="bars">
+            <div class="bar-row">
+              <span><b>KIPS Organization</b><b>86%</b></span>
+              <div class="track">
+                <div class="fill" data-w="86"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <span><b>KIPS Challenge Design</b><b>86%</b></span>
+              <div class="track">
+                <div class="fill" data-w="86"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <span><b>CTF Organization</b><b>92%</b></span>
+              <div class="track">
+                <div class="fill" data-w="92"></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <span><b>CTF Challenge Design</b><b>96%</b></span>
+              <div class="track">
+                <div class="fill" data-w="96"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <article class="feedback-notes reveal" style="transition-delay:0.12s;">
+        <h4>Top Participant Highlights</h4>
+        <div class="note">Practical cybersecurity skills and team collaboration were recurring outcomes.</div>
+        <div class="note">Students highlighted exposure to real-world scenarios and networking.</div>
+        <div class="note">Most loved domains: Cryptography, Reverse Engineering, Forensics, and OSINT.</div>
+      </article>
+
+      <div class="reviews-grid">
+        <article class="review-card reveal" style="transition-delay: 0.16s;">
+          <div class="review-header">
+            <div class="review-avatar">M</div>
+            <div class="review-meta">
+              <h5>G Mithilesh</h5>
+              <span>VIT Chennai &bull; CTF & KIPS Event</span>
+            </div>
+          </div>
+          <div class="review-body">
+            Well organized event. I gained practical cybersecurity skills and enjoyed the Cryptography and Reverse
+            Engineering domains.
+          </div>
+          <div class="review-keywords">
+            <span class="keyword-badge">Well Organized</span>
+            <span class="keyword-badge">Practical Skills</span>
+            <span class="keyword-badge">Cryptography</span>
+          </div>
+        </article>
+        <article class="review-card reveal" style="transition-delay: 0.20s;">
+          <div class="review-header">
+            <div class="review-avatar">G</div>
+            <div class="review-meta">
+              <h5>Gloria Dolores Rodrigues</h5>
+              <span>VIT Chennai &bull; CTF Event</span>
+            </div>
+          </div>
+          <div class="review-body">
+            The event was very well organized. It provided excellent exposure to real-world scenarios.
+          </div>
+          <div class="review-keywords">
+            <span class="keyword-badge">Well Organized</span>
+            <span class="keyword-badge">Real-world scenarios</span>
+            <span class="keyword-badge">Exposure</span>
+          </div>
+        </article>
+        <article class="review-card reveal" style="transition-delay: 0.24s;">
+          <div class="review-header">
+            <div class="review-avatar">D</div>
+            <div class="review-meta">
+              <h5>RK Darshak</h5>
+              <span>VIT Chennai &bull; KIPS Simulation</span>
+            </div>
+          </div>
+          <div class="review-body">
+            Very well organized. Gained practical skills, team collaboration, and exposure to real-world scenarios.
+          </div>
+          <div class="review-keywords">
+            <span class="keyword-badge">Well Organised</span>
+            <span class="keyword-badge">Practical Skills</span>
+            <span class="keyword-badge">Real-World Scenarios</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="container back-wrap reveal">
+    <a class="back-btn" href="../events.html"><i class="fa-solid fa-arrow-left"></i> Back To Events</a>
+  </div>
+
+
+<!-- EVENT OUTCOMES -->
+<section class="acm-event-outcomes" id="event-outcomes" aria-labelledby="event-outcomes-title">
+  <div class="acm-event-outcomes-inner"><div class="acm-event-outcomes-card">
+    <h2 id="event-outcomes-title">Event Outcomes</h2>
+    <p>The event combined industry cybersecurity insights with a practical Kaspersky Interactive Protection Simulation and Capture the Flag contest. Participants explored defensive decision-making and teamwork through simulated scenarios. The CTF provided an opportunity to apply analytical skills to security challenges under time constraints. Top-performing teams were recognised, and the programme encouraged continued exploration of information security.</p>
+  </div></div>
+</section>
+<footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-head">
+            <img
+              src="event-img/server_surfers/server-surfer_logo.png"
+              alt="Server Surfers logo" />
+            <div class="footer-brand-name">SERVER SURFERS</div>
+          </div>
+          <div class="footer-brand-sub">ACM STUDENT CHAPTER - VIT CHENNAI</div>
+          <p class="footer-brand-desc">A capture the flag cybersecurity challenge organized by the ACM Student Chapter
+            at VIT Chennai, presented in association with the Innovation Council and student welfare initiatives.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#hero">About The Event</a></li>
+            <li><a href="#highlights">Event Highlights</a></li>
+            <li><a href="#report">Event Report</a></li>
+            <li><a href="#feedback">Feedback Insights</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:vitcc.acmsc@vit.ac.in">vitcc.acmsc@vit.ac.in</a></li>
+            <li><a href="https://vitchennai.acm.org" target="_blank" rel="noopener noreferrer">vitchennai.acm.org</a></li>
+            <li><a href="https://instagram.com/acm_vitcc" target="_blank" rel="noopener noreferrer">@acm_vitcc</a></li>
+          </ul>
+
+          <div class="date-card">
+            <small><i class="fa-regular fa-calendar"></i> Event Date</small>
+            <strong>24 MARCH 2026</strong>
+            <span>VOC Auditorium - 9:30 AM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>ACM Student Chapter, VIT Chennai | Server Surfers 2026</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/acm_vitcc" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="mailto:vitcc.acmsc@vit.ac.in">Email</a>
+          <a href="https://vitchennai.acm.org" target="_blank" rel="noopener noreferrer">Website</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbarToggle = document.getElementById('navbarToggle');
+    const navbarMenu = document.getElementById('navbarMenu');
+
+    navbarToggle.addEventListener('click', () => {
+      navbarMenu.classList.toggle('open');
+      navbarToggle.innerHTML = navbarMenu.classList.contains('open')
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
+    });
+
+    document.querySelectorAll('#navbarMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        navbarMenu.classList.remove('open');
+        navbarToggle.innerHTML = '<i class="fas fa-bars"></i>';
+      });
+    });
+
+    const revealNodes = document.querySelectorAll('.reveal');
+    const feedbackSection = document.getElementById('feedback');
+    const rings = [...document.querySelectorAll('.ring-chart')];
+    const bars = [...document.querySelectorAll('.fill[data-w]')];
+    let graphAnimated = false;
+
+    function animateNumber(el, from, to, duration) {
+      const start = performance.now();
+      function frame(t) {
+        const p = Math.min((t - start) / duration, 1);
+        const value = Math.round(from + (to - from) * p);
+        el.style.setProperty('--p', String(value));
+        const text = el.querySelector('b');
+        if (text) text.textContent = `${value}%`;
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function animateGraphs() {
+      if (graphAnimated) return;
+      graphAnimated = true;
+
+      rings.forEach((ring, idx) => {
+        const target = Number(ring.dataset.target || 0);
+        setTimeout(() => animateNumber(ring, 0, target, 900), idx * 120);
+      });
+
+      bars.forEach((bar, idx) => {
+        const w = Number(bar.dataset.w || 0);
+        setTimeout(() => {
+          bar.style.width = `${w}%`;
+        }, 120 + idx * 100);
+      });
+    }
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.14,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealNodes.forEach(node => observer.observe(node));
+
+    const graphObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateGraphs();
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.3
+    });
+
+    if (feedbackSection) graphObserver.observe(feedbackSection);
+  </script>
+</body>
+
+</html>
