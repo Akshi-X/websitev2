@@ -1182,7 +1182,12 @@ strong { color: var(--text-primary); font-weight: 600; }
 }
 
 .bc-eyebrow-icon {
-  color: #fbbf24;
+  background: linear-gradient(135deg, #fff3c4 0%, #fcd34d 28%, #f59e0b 65%, #fde68a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.35));
   font-size: 0.85rem;
   line-height: 1;
 }
@@ -1547,6 +1552,233 @@ strong { color: var(--text-primary); font-weight: 600; }
 
   .bc-photos-stack {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* Awards Page Best Chapter Layout (matches vitchennai.acm.org/awards.html) */
+.bc-container:has(.bc-gallery-grid) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.bc-left-col:has(.bc-title-row),
+.bc-right-col:has(.bc-gallery-grid) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--space-6);
+}
+
+.bc-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.award-badge-wrap {
+  flex-shrink: 0;
+}
+
+.award-badge {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  background: rgba(251, 191, 36, 0.12);
+  border: 2px solid rgba(251, 191, 36, 0.38);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.22);
+}
+
+.award-badge i,
+.journey-icon .fa-trophy {
+  background: linear-gradient(135deg, #fff3c4 0%, #fcd34d 28%, #f59e0b 65%, #fde68a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.4));
+}
+
+.best-chapter-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.best-chapter-subtitle-gold {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.best-chapter-desc {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+.bc-stats-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.bc-chip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  text-align: center;
+  min-width: 100px;
+  transition: border-color var(--transition-fast);
+}
+
+.bc-chip:hover {
+  border-color: var(--border-strong);
+}
+
+.bc-chip-gold {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: var(--accent-gold-dim);
+}
+
+.bc-chip-purple {
+  border-color: rgba(168, 85, 247, 0.25);
+  background: rgba(168, 85, 247, 0.08);
+}
+
+.bc-chip-num {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  display: block;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.bc-chip-lbl {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: block;
+  margin-top: var(--space-1);
+}
+
+.bc-partners-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.bc-partners-label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.bc-partner-pill {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bc-partner-pill i {
+  color: var(--accent-gold);
+  font-size: 0.625rem;
+}
+
+.bc-gallery-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.bc-gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.bc-gallery-cert {
+  grid-row: span 2;
+}
+
+.bc-gallery-right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bc-gallery-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--border-default);
+}
+
+.bc-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.bc-gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+.bc-gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-3) var(--space-4);
+  background: linear-gradient(transparent, rgba(9, 9, 11, 0.9));
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  .bc-container:has(.bc-gallery-grid) {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .bc-left-col:has(.bc-title-row) {
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .bc-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bc-gallery-cert {
+    grid-row: span 1;
   }
 }
 
