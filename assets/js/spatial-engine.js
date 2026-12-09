@@ -53,6 +53,10 @@
         el.classList.add('reveal-item');
         observer.observe(el);
       });
+
+      document.querySelectorAll('.impact-bars').forEach((bars) => {
+        observer.observe(bars);
+      });
     }
 
     initCounters() {

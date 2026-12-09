@@ -2481,7 +2481,22 @@ strong { color: var(--text-primary); font-weight: 600; }
   height: 100%;
   background: linear-gradient(90deg, #22d3ee, #38bdf8);
   border-radius: 3px;
-  transition: width 1s var(--ease-out);
+  transition: width 1.1s var(--ease-out);
+}
+
+.impact-bar-fill[data-bar] {
+  width: 0%;
+}
+
+.impact-bars.in-view .impact-bar-fill[data-bar] {
+  width: var(--bar-w, 0%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impact-bar-fill[data-bar] {
+    width: var(--bar-w, 0%);
+    transition: none;
+  }
 }
 
 .impact-note {
